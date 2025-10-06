@@ -1,0 +1,20 @@
+<div id="item-list">
+    {{if .Error}}
+        <div class="error">{{.Error}}</div>
+    {{end}}
+    
+    {{if .Items}}
+        {{range .Items}}
+            <div class="item">
+                <strong>{{.Name}}</strong>
+                <div class="item-meta">
+                    Added on {{.CreatedAt.Format "January 2, 2006 at 3:04 PM"}}
+                </div>
+            </div>
+        {{end}}
+    {{else}}
+        <div class="empty-state">
+            <p>No items yet. Add your first item above!</p>
+        </div>
+    {{end}}
+</div>

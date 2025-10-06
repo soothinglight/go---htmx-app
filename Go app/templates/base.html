@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTMX Auth App</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        .error { color: #d32f2f; margin: 1rem 0; }
+        .success { color: #2e7d32; margin: 1rem 0; }
+        .item-list { margin-top: 2rem; }
+        .item { 
+            padding: 1rem; 
+            margin: 0.5rem 0; 
+            background: var(--card-background-color);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--card-border-color);
+        }
+        .item-meta { 
+            font-size: 0.875rem; 
+            color: var(--muted-color); 
+            margin-top: 0.5rem; 
+        }
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted-color);
+        }
+    </style>
+</head>
+<body>
+    <main class="container" id="app">
+        {{if eq .Content "login"}}
+            {{template "login.html" .Data}}
+        {{else if eq .Content "dashboard"}}
+            {{template "dashboard.html" .Data}}
+        {{end}}
+    </main>
+</body>
+</html>
